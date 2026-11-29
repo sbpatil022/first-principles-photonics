@@ -13,7 +13,7 @@ draft: false
 Bloch’s theorem often arrives as an equation:
 
 $$
-E_k(x)=u_k(x)e^{ikx}.
+\boxed{E_k(x)=u_k(x)e^{ikx}}.
 $$
 
 To understand it, start with a material that repeats in space. Each unit cell has the same structure, so equivalent positions in neighbouring cells have the same physical surroundings. A wave can respond to that repetition while accumulating a phase as it moves through the lattice.
@@ -45,7 +45,7 @@ We will use this sign convention throughout. With the conjugate convention, the 
 Suppose the permittivity repeats every distance $a$:
 
 $$
-\varepsilon(x+a)=\varepsilon(x).
+\boxed{\varepsilon(x+a)=\varepsilon(x)}.
 $$
 
 The distance $a$ is the **lattice period**. For example, a stack of alternating dielectric layers has a unit cell containing one layer of each material. Repeating that pair builds the periodic structure.
@@ -204,7 +204,7 @@ $$
 Multiplying by this factor rotates the complex field without changing its magnitude. Thus, at equivalent points,
 
 $$
-|E_k(x+a)|=|E_k(x)|.
+\boxed{|E_k(x+a)|=|E_k(x)|}.
 $$
 
 This does not mean the magnitude is uniform everywhere inside a cell. It means the magnitude repeats from cell to cell for this mode.
@@ -238,10 +238,13 @@ $$
 a nonzero mode must satisfy
 
 $$
-e^{ikNa}=1,
-\qquad
-kNa=2\pi m,
-\qquad m\in\mathbb{Z}.
+e^{ikNa}=1.
+$$
+
+Equivalently,
+
+$$
+\boxed{kNa=2\pi m},\qquad m\in\mathbb{Z}.
 $$
 
 Only phase advances that add up to an integer number of full turns fit this boundary condition.
@@ -287,24 +290,30 @@ For a real-$k$ Bloch mode, the unit-cell field profile repeats with a constant p
 In a two- or three-dimensional photonic crystal, the field is a vector and the Bloch form becomes
 
 $$
+\boxed{
 \mathbf{E}_{\mathbf{k}}(\mathbf{r})
 =\mathbf{u}_{\mathbf{k}}(\mathbf{r})
-e^{i\mathbf{k}\cdot\mathbf{r}},
+e^{i\mathbf{k}\cdot\mathbf{r}}
+},
 $$
 
 where the periodic part satisfies
 
 $$
+\boxed{
 \mathbf{u}_{\mathbf{k}}(\mathbf{r}+\mathbf{R})
 =\mathbf{u}_{\mathbf{k}}(\mathbf{r})
+}
 $$
 
 for any lattice vector $\mathbf{R}$. Translation by that vector gives
 
 $$
+\boxed{
 \mathbf{E}_{\mathbf{k}}(\mathbf{r}+\mathbf{R})
 =e^{i\mathbf{k}\cdot\mathbf{R}}
-\mathbf{E}_{\mathbf{k}}(\mathbf{r}).
+\mathbf{E}_{\mathbf{k}}(\mathbf{r})
+}.
 $$
 
 The geometry is richer, but the relationship is familiar: a periodic local pattern together with a phase set by the displacement through the lattice. This is the starting point for exploring photonic band structures, reciprocal lattices, Brillouin zones, and guided resonances.
