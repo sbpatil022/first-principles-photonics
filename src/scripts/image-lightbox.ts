@@ -49,10 +49,12 @@ export function mountImageLightbox() {
 
     const open = () => {
       const src = img.getAttribute('data-src') ?? img.currentSrc ?? img.src;
-      const caption =
+      const adjacentCaption =
         img.nextElementSibling?.tagName === 'EM'
           ? ((img.nextElementSibling as HTMLElement).textContent ?? '')
-          : '';
+          : undefined;
+      const caption =
+        adjacentCaption ?? img.closest('figure')?.querySelector('figcaption')?.textContent ?? '';
       openLightbox(src, img.alt, caption);
     };
 

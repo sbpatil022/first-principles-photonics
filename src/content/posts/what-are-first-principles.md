@@ -7,6 +7,14 @@ homeFeatured: false
 draft: false
 ---
 
+<figure>
+
+![Optical prisms dispersing light into a spectrum of colours](../../assets/first-principles/optical-dispersion.webp)
+
+<figcaption>Optical dispersion (3D render) by Rohit Choudhari, Unsplash. <a href="https://unsplash.com/photos/x-nVoti8RKw">Source</a>.</figcaption>
+
+</figure>
+
 *Understanding the complex by returning to the fundamental.*
 
 We often learn what something does before understanding why it does so. We remember equations, follow established methods and build upon existing knowledge. But what happens when we encounter a problem for which no established solution exists?
@@ -20,6 +28,14 @@ This is where first-principles thinking begins.
 One influential account in the Western philosophical tradition comes from ancient Greece, over 2,300 years ago.
 
 Aristotle (384–322 BCE), in *Posterior Analytics*, argued that demonstration must begin with foundational principles. If every explanation required another explanation before it, reasoning would never reach a starting point. These first principles provide the foundations from which further knowledge can be derived. [1](https://classics.mit.edu/Aristotle/posterior.1.i.html)
+
+<figure>
+
+![Marble bust of Aristotle from Palazzo Altemps](../../assets/first-principles/aristotle.png)
+
+<figcaption>Aristotle — original image by Jastrow, transparent version by Alvaro Marques Hijazo, Wikimedia Commons (CC0). <a href="https://commons.wikimedia.org/wiki/File:Aristotle_transparent.png">Source</a>.</figcaption>
+
+</figure>
 
 Centuries later, René Descartes questioned inherited beliefs and sought to rebuild knowledge on reliable foundations. His method differed from Aristotle’s, but shared a concern with where justified reasoning begins. [2](https://plato.stanford.edu/entries/descartes-epistemology/)
 
@@ -40,6 +56,14 @@ The guiding question is:
 In physics, the foundations may be experimentally established laws, mathematical relationships and explicit modelling assumptions. Their usefulness depends on the problem and the conditions under which they apply.
 
 We do not need to rediscover every law ourselves. We need to understand which laws we are using, why they apply and where their limits lie.
+
+<figure>
+
+![An arrangement of colourful geometric blocks](../../assets/first-principles/building-blocks.webp)
+
+<figcaption>Building blocks (3D render) by Aperture Vintage, Unsplash. <a href="https://unsplash.com/photos/a-close-up-of-a-computer-keyboard-with-many-different-colored-blocks-QI8Gk4vVYCY">Source</a>.</figcaption>
+
+</figure>
 
 ---
 

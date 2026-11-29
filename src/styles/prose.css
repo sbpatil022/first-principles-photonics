@@ -41,6 +41,10 @@
   line-height: 1.76;
 }
 
+.prose figure > p {
+  margin: 0;
+}
+
 .prose h1,
 .prose h2,
 .prose h3,
@@ -230,6 +234,19 @@
     ),
     linear-gradient(135deg, var(--fill-secondary), var(--fill-tertiary));
   margin-inline: auto;
+}
+
+.prose figure {
+  margin-inline: 0;
+}
+
+.prose figcaption {
+  max-width: 35rem;
+  margin: var(--space-2) auto 0;
+  color: var(--prose-soft);
+  font-size: var(--text-footnote);
+  line-height: var(--leading-relaxed);
+  text-align: center;
 }
 
 .prose table {
