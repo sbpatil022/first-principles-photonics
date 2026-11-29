@@ -3,10 +3,13 @@ title: "Bloch Waves from First Principles"
 description: "A visual, first-principles introduction to Bloch waves: how a periodic material leads to a repeating local field pattern with a phase that advances from one unit cell to the next."
 pubDate: '2026-11-29'
 category: 'Photonic Crystals'
-heroImage: '../../assets/bloch-waves/bloch-01-single-unit-cell.png'
+heroImage: '../../assets/bloch-waves/bloch-theorem-tile.png'
 homeFeatured: true
 draft: false
 ---
+
+![Repeating unit cells with phase advancing by ka and the Bloch wave relations](../../assets/bloch-waves/bloch-theorem-opening.png)
+
 Bloch’s theorem can look abstract when we first meet it:
 
 $$
