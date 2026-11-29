@@ -4,7 +4,7 @@ import 'katex/dist/katex.min.css';
 import '../styles/layouts/post.css';
 import type { CollectionEntry } from 'astro:content';
 import Comments from '../components/Comments.astro';
-import FeaturedPostGrid from '../components/FeaturedPostGrid.astro';
+import PostFeed from '../components/PostFeed.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import ImageLightbox from '../components/ImageLightbox.astro';
 import ScrollFocus from '../components/ScrollFocus.astro';
@@ -113,7 +113,7 @@ const jsonLd = serializeScriptJson({
                 {tr.allPosts}
               </a>
             </div>
-            <FeaturedPostGrid posts={relatedPosts} variant="related" />
+            <PostFeed posts={relatedPosts} headingLevel="h3" showFilters={false} showMore={false} />
           </section>
         )
       }
