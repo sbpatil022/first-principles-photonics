@@ -10,206 +10,99 @@ draft: false
 
 ![Repeating unit cells with phase advancing by ka and the Bloch wave relations](../../assets/bloch-waves/bloch-theorem-opening.png)
 
-Bloch’s theorem can look abstract when we first meet it:
+Bloch’s theorem often arrives as an equation:
 
 $$
 E_k(x)=u_k(x)e^{ikx}.
 $$
 
-But the idea behind it is surprisingly intuitive.
+To understand it, start with a material that repeats in space. Each unit cell has the same structure, so equivalent positions in neighbouring cells have the same physical surroundings. A wave can respond to that repetition while accumulating a phase as it moves through the lattice.
 
-A periodic material repeats in space.  
-The electromagnetic field inside it responds to that periodicity.  
-The local field pattern repeats from one unit cell to the next, while the **phase of the complete wave continues to advance**.
-
-That is the central idea of a Bloch wave.
-
----
+The Bloch form separates these two ingredients: **a periodic local field pattern and a phase that advances from cell to cell**. We can build that picture one step at a time.
 
 ## 1. Start with an ordinary travelling wave
 
-Consider a plane wave travelling in the $x$-direction:
+In a uniform medium, a plane wave travelling along $x$ can be written as
 
 $$
-E(x,t)=E_0e^{i(kx-\omega t)}.
+E(x,t)=E_0e^{i(kx-\omega t)},
 $$
 
-Here,
+where $E_0$ is the complex amplitude, $k$ is the wavevector, and $\omega$ is the angular frequency. The physical electric field is the real part of this expression.
 
-- $E_0$ is the amplitude,
-- $k$ is the wavevector,
-- $\omega$ is the angular frequency.
-
-In a uniform medium, the spatial dependence is simply
+At a fixed time, moving a distance $a$ changes the phase by $ka$:
 
 $$
-e^{ikx}.
+E(x+a,t)=e^{ika}E(x,t).
 $$
 
-The phase changes continuously as we move along $x$.
+There is no repeating material structure here. The spatial variation comes entirely from the factor $e^{ikx}$.
 
-> **Convention note:**  
-> Some books use $e^{-i(kx-\omega t)}$ instead. In that convention, the signs of the phase factors below reverse. The physics is unchanged as long as the convention is used consistently.
-
-### Illustration 1 — An ordinary travelling wave
-
-**Suggested figure:** a clean sinusoidal wave moving along the $x$-direction.
-
-**Purpose:** establish the familiar reference case before introducing periodicity.
-
----
+We will use this sign convention throughout. With the conjugate convention, the signs in the phase factors reverse; the physical predictions remain the same when the convention is used consistently.
 
 ## 2. Now make the material periodic
 
-Suppose the medium itself repeats every distance $a$.
-
-For example,
+Suppose the permittivity repeats every distance $a$:
 
 $$
 \varepsilon(x+a)=\varepsilon(x).
 $$
 
-The distance $a$ is the **lattice period**.
+The distance $a$ is the **lattice period**. For example, a stack of alternating dielectric layers has a unit cell containing one layer of each material. Repeating that pair builds the periodic structure.
 
-A simple one-dimensional picture might look like alternating material regions:
+The key property is translation symmetry: move by one lattice period, and the material looks the same again. This symmetry belongs to the medium. We have not yet said how the electromagnetic field must behave.
 
-```text
-| n1 | n2 | n1 | n2 | n1 | n2 |
-      <--- a --->
-```
+## 3. Imagine one unit cell
 
-The important point is not the specific shape of the material.
-
-It is the symmetry:
-
-> If we move by one lattice period $a$, the material looks the same again.
-
-### Illustration 2 — A periodic medium
-
-**Suggested figure:** alternating dielectric regions or repeated unit cells, with one period $a$ marked.
-
-**Caption idea:**  
-*The material repeats after every lattice spacing $a$: $\varepsilon(x+a)=\varepsilon(x)$.*
-
-**Why this illustration matters:**  
-It makes clear that Bloch’s theorem begins with the **periodicity of the medium**, not with an arbitrary choice to make the wave amplitude periodic.
-
----
-
-## 3. A simple visual analogy: one repeating unit cell
-
-Imagine that one unit cell is represented by a pearl.
-
-Inside the pearl is a small field pattern.
-
-That field pattern represents the local periodic function $u_k(x)$.
+Picture a unit cell as a pearl, with a small field pattern inside it.
 
 ![Single unit cell represented as a pearl with a local field pattern](../../assets/bloch-waves/bloch-01-single-unit-cell.png)
 
-The pearl is not literally a wave.
+The pearl represents one piece of the structure. The coloured pattern represents the periodic part of the field, $u_k(x)$, within that cell. It is a schematic illustration, rather than a calculated electromagnetic field.
 
-It represents **one unit cell of the periodic structure**, while the colorful pattern inside represents the local field structure inside that cell.
-
-This distinction will become important later.
-
----
+Keeping the material and the field distinct helps: the unit cell describes what repeats in the structure, while $u_k$ describes the local field pattern associated with a particular mode.
 
 ## 4. Repeat the unit cell
 
-Now place many identical pearls on a string.
+Now place identical pearls along a straight string.
 
 ![Repeated unit cells represented as identical pearls on a straight string](../../assets/bloch-waves/bloch-02-periodic-cells.png)
 
-The repeated pearls represent the repeated structure of the crystal.
+Each pearl occupies an equivalent place in the repeating structure. The same local coordinates, measured from the start of a cell, identify the same material environment in every cell.
 
-Each unit cell is physically equivalent to the next one.
-
-At this stage, we have captured one part of the problem:
-
-$$
-\text{periodic material}
-\quad\longrightarrow\quad
-\text{repeated unit cells}.
-$$
-
-But a Bloch wave contains something more.
-
-The local structure repeats, while the **phase progresses from one cell to the next**.
-
----
+That gives us the repeated structure. To describe a Bloch wave, we also need to account for the phase difference between cells.
 
 ## 5. Bloch’s theorem
 
-For a periodic medium, Bloch’s theorem tells us that the electromagnetic eigenmodes can be written as
+For an ideal periodic medium, the electromagnetic modes can be chosen in the form
 
 $$
-\boxed{E_k(x,t)=u_k(x)e^{i(kx-\omega t)}}
+\boxed{E_k(x,t)=u_k(x)e^{i(kx-\omega t)}},
 $$
 
-where
+with
 
 $$
 \boxed{u_k(x+a)=u_k(x)}.
 $$
 
-This equation can be read as
+Here we use one spatial dimension and one field component to keep the notation simple. We begin with a propagating mode whose $k$ is real.
 
-$$
-\boxed{
-\text{Bloch field}
-=
-\text{periodic local field pattern}
-\times
-\text{travelling phase}
-}
-$$
-
-The function $u_k(x)$ contains the detailed field structure inside the unit cell.
-
-The factor
-
-$$
-e^{ikx}
-$$
-
-contains the phase progression through the crystal.
-
----
+The function $u_k(x)$ contains the detailed variation within a unit cell and repeats with the lattice. The factor $e^{ikx}$ accounts for the phase progression through the crystal. The common time dependence is $e^{-i\omega t}$; from this point onward, we will leave it implicit and write the spatial field as $E_k(x)$.
 
 ## 6. What exactly repeats?
 
-This is the most important distinction in the whole discussion.
+The periodic function $u_k$ repeats exactly. The complete complex field generally acquires a phase factor when we move to the next cell.
 
-The periodic part satisfies
-
-$$
-u_k(x+a)=u_k(x).
-$$
-
-So the microscopic field pattern associated with the unit cell repeats after every lattice period.
-
-But the **complete Bloch field does not generally repeat exactly**.
-
-Move one period forward:
+To see this, evaluate the field one period farther along:
 
 $$
+\begin{aligned}
 E_k(x+a)
-=
-u_k(x+a)e^{ik(x+a)}.
-$$
-
-Using
-
-$$
-u_k(x+a)=u_k(x),
-$$
-
-we obtain
-
-$$
-E_k(x+a)
-=
-u_k(x)e^{ikx}e^{ika}.
+&=u_k(x+a)e^{ik(x+a)}\\
+&=u_k(x)e^{ikx}e^{ika}\\
+&=e^{ika}E_k(x).
+\end{aligned}
 $$
 
 Therefore,
@@ -218,103 +111,51 @@ $$
 \boxed{E_k(x+a)=e^{ika}E_k(x)}.
 $$
 
-This is one of the most useful ways of writing Bloch’s theorem.
+Equivalent points in neighbouring cells have the same local field structure, multiplied by a constant phase factor. The complete field repeats exactly after one cell only when $e^{ika}=1$.
 
-It says:
+## 7. Use the bead string to imagine phase progression
 
-> Move from one point in a unit cell to the equivalent point in the next unit cell.  
-> The local structure is the same, but the complete complex field has accumulated a phase $ka$.
+The pearl string now carries two ideas. The identical pearls represent the repeated cells and their periodic field pattern. Moving from one pearl to the next introduces the factor $e^{ika}$.
 
----
-
-## 7. A bead-string way to imagine the phase progression
-
-The repeated pearls can now be given a more precise meaning.
-
-- Each pearl represents one unit cell.
-- The field pattern inside each pearl represents the same periodic function $u_k$.
-- Moving from one pearl to the next adds a phase factor $e^{ika}$.
-
-A loose visual analogy is to let the whole pearl string form a wave:
+Bending the string into a wave gives a visual cue for this progression:
 
 ![A string of repeated unit cells shaped into a larger wave](../../assets/bloch-waves/bloch-03-string-wave-analogy.png)
 
-This picture is useful for building intuition, but it should not be interpreted too literally.
+The bending is an analogy. Bloch phase is a complex phase, rather than a physical displacement of the crystal. The material can remain perfectly straight while its electromagnetic field acquires a phase from cell to cell.
 
-The Bloch phase is a **complex phase progression**. It is not simply a physical displacement of the crystal or a literal sideways shift of the microscopic pattern.
+## 8. Return to the unit-cell picture
 
-> **Analogy limit:**  
-> The large waviness of the string is only a visual device for “phase progression.”  
-> A Bloch mode does not require the crystal itself to bend or oscillate in space.
-
----
-
-## 8. Replace the analogy with the actual unit-cell picture
-
-A more accurate representation is to show several identical unit cells side by side.
-
-Inside each unit cell, the same local field structure appears.
+Place the cells side by side again, and separate the repeating local pattern from the accumulated phase.
 
 ![Repeated unit cells with the same local field pattern and a progressive phase](../../assets/bloch-waves/bloch-04-phase-progressing-cells.png)
 
-The key physics is
-
-$$
-u_k(x+a)=u_k(x),
-$$
-
-while the complete field changes according to
-
-$$
-E_k(x+a)=e^{ika}E_k(x).
-$$
-
-### A more precise way to write the field in cell $n$
-
-Let
+Write a position in cell $n$ as
 
 $$
 x=na+\xi,
 $$
 
-where
-
-- $n$ labels the unit cell,
-- $\xi$ is the local position inside that unit cell.
-
-Then
+where $n$ labels the cell and $\xi$ is the position within it. Periodicity gives $u_k(na+\xi)=u_k(\xi)$, so
 
 $$
 E_k(na+\xi)
-=
-u_k(\xi)e^{ik(na+\xi)}.
+=\underbrace{u_k(\xi)e^{ik\xi}}_{\text{field profile within one cell}}
+\,e^{ikna}.
 $$
 
-Rearranging,
+For a fixed mode, the marked field profile is the same function of $\xi$ in every cell. The cell-dependent factor is $e^{ikna}$.
 
-$$
-E_k(na+\xi)
-=
-\underbrace{u_k(\xi)e^{ik\xi}}_{\text{same local field structure}}
-e^{ikna}.
-$$
-
-So equivalent points in neighbouring cells differ by
+At corresponding positions, defining $E_n=E_k(na+\xi)$ gives
 
 $$
 \boxed{E_{n+1}=E_ne^{ika}}.
 $$
 
-This is the cleaner interpretation:
+This also makes a useful distinction: $u_k$ is the periodic factor, while the full field profile within one cell includes $e^{ik\xi}$ as well.
 
-> The local field structure repeats.  
-> The complex phase advances by $ka$ per unit cell.
+## 9. Compare the same point in neighbouring cells
 
----
-
-## 9. The most useful Bloch-theorem illustration
-
-A very direct way to visualize the theorem is to choose the **same relative point** inside several unit cells.
+Choose one relative position inside a cell, then mark the corresponding position in each neighbouring cell:
 
 ```text
 cell 0          cell 1          cell 2          cell 3
@@ -322,306 +163,148 @@ cell 0          cell 1          cell 2          cell 3
      x              x+a             x+2a             x+3a
 ```
 
-The material around every dot looks identical because the dots occupy equivalent positions in identical cells.
-
-But the field phases are
+The complex field values follow
 
 $$
-E(x),
+\begin{aligned}
+E_k(x+a)&=E_k(x)e^{ika},\\
+E_k(x+2a)&=E_k(x)e^{i2ka},\\
+E_k(x+3a)&=E_k(x)e^{i3ka}.
+\end{aligned}
 $$
 
-$$
-E(x+a)=E(x)e^{ika},
-$$
+A phasor makes the phase change easy to imagine. For example, if $ka=\pi/4$, its arrow rotates by $45^\circ$ per cell. Its length stays constant for real $k$.
 
-$$
-E(x+2a)=E(x)e^{i2ka},
-$$
+The phase is being compared at equivalent positions. Fields at different positions *within* one cell can have different magnitudes and phases.
 
-$$
-E(x+3a)=E(x)e^{i3ka}.
-$$
+## 10. Separate the periodic pattern and the phase factor
 
-### Illustration 5 — Same point, next unit cell
-
-**Recommended figure:** four identical unit cells with the same relative point marked in each cell. Add a small phasor arrow beside each point, rotating by the same phase angle $ka$ from one cell to the next.
-
-For example:
-
-```text
-→      ↗      ↑      ↖
-```
-
-for some illustrative choice of $ka$.
-
-**Caption idea:**  
-*Equivalent points in neighbouring cells see the same periodic structure, while the Bloch field acquires a phase $ka$ per lattice period.*
-
-This should be the **main technical figure** of the article.
-
----
-
-## 10. Periodic pattern × phase progression
-
-The Bloch form
+The two factors in
 
 $$
 E_k(x)=u_k(x)e^{ikx}
 $$
 
-can also be understood by separating its two ingredients.
+play different roles.
 
-### A. Periodic part
+**The periodic part, $u_k(x)$,** describes the field’s local variation and satisfies $u_k(x+a)=u_k(x)$. It can be complex and need not look like a simple sine wave.
 
-$$
-u_k(x+a)=u_k(x)
-$$
+**The phase factor, $e^{ikx}$,** supplies a phase that changes with position. A rotating phasor is a useful representation because the factor is complex.
 
-The local pattern repeats:
-
-```text
-   /\        /\        /\
-__/  \______/  \______/  \__
-     |---a---|
-```
-
-### B. Phase factor
-
-$$
-e^{ikx}
-$$
-
-The phase changes continuously with position.
-
-Because this is a complex quantity, a rotating phasor is often more accurate than trying to draw it as an ordinary real-valued sine wave.
-
-### C. Product
-
-$$
-E_k(x)=u_k(x)e^{ikx}.
-$$
-
-The resulting field has a repeating microscopic structure, but with a phase that progresses through the crystal.
-
-### Illustration 6 — The decomposition
-
-A useful three-panel figure would show
-
-$$
-\boxed{u_k(x)}
-\times
-\boxed{e^{ikx}}
-=
-\boxed{E_k(x)}.
-$$
-
-**Caption idea:**  
-*A Bloch mode combines a periodic microscopic field pattern with a continuously evolving phase.*
-
----
+**Their product, $E_k(x)$,** combines the local detail with the phase progression across the lattice. Both factors depend on the chosen mode; $u_k$ generally changes when we choose a different $k$ or a different band.
 
 ## 11. Phase does not mean amplification
 
-For an ordinary propagating Bloch mode with real $k$,
+For real $k$,
 
 $$
 |e^{ika}|=1.
 $$
 
-So moving by one lattice period changes the **phase**, not the magnitude of the phase factor.
-
-Therefore, at equivalent points,
+Multiplying by this factor rotates the complex field without changing its magnitude. Thus, at equivalent points,
 
 $$
 |E_k(x+a)|=|E_k(x)|.
 $$
 
-> **Simple takeaway:**  
-> For real $k$, the factor $e^{ika}$ rotates the complex phase. It does not amplify the field.
+This does not mean the magnitude is uniform everywhere inside a cell. It means the magnitude repeats from cell to cell for this mode.
 
-This statement has limits. In situations involving evanescent modes, loss, gain, or complex band structures, $k$ can become complex. Then the field may also decay or grow from cell to cell.
+When $k$ is complex, the translation factor can also describe growth or decay. Writing $k=k'+ik''$ gives
 
-For this introductory picture, however, taking $k$ to be real is the cleanest starting point.
+$$
+e^{ika}=e^{ik'a}e^{-k''a}.
+$$
 
----
+Such behaviour appears in evanescent solutions and can also arise in media with loss or gain. The pure phase picture applies to real $k$.
 
-## 12. What about the circular bead illustration?
+## 12. Close the string into a ring
 
-We can also close the string of periodic cells into a ring.
+The circular bead string offers a way to think about accumulated phase.
 
 ![Periodic bead string closed into a loop with a wave-like phase guide](../../assets/bloch-waves/bloch-05-periodic-ring.png)
 
-This is a useful **thought experiment**, but it introduces an extra idea beyond Bloch’s theorem itself.
-
-Suppose there are $N$ unit cells around the ring.
-
-After going around the whole structure,
+Imagine identifying the ends of a chain containing $N$ cells. After traversing its length $Na$, a Bloch mode has accumulated the factor
 
 $$
-E(x+Na)=e^{ikNa}E(x).
+E_k(x+Na)=e^{ikNa}E_k(x).
 $$
 
-If we additionally impose a periodic boundary condition so that the field must match itself after one full turn,
+If we impose an ordinary periodic boundary condition,
 
 $$
-E(x+Na)=E(x),
+E_k(x+Na)=E_k(x),
 $$
 
-then
+a nonzero mode must satisfy
 
 $$
-e^{ikNa}=1.
-$$
-
-Therefore,
-
-$$
+e^{ikNa}=1,
+\qquad
 kNa=2\pi m,
+\qquad m\in\mathbb{Z}.
 $$
 
-where $m$ is an integer.
+Only phase advances that add up to an integer number of full turns fit this boundary condition.
 
-This means that only certain phase progressions fit perfectly around the ring.
+The ring illustrates an additional constraint: matching the field after $N$ cells. Bloch’s theorem itself does not require a closed ring. A physically curved optical structure would also require us to account for its actual geometry.
 
-> **Analogy limit:**  
-> Closing the structure into a circle is **not Bloch’s theorem itself**.  
-> It adds a periodic boundary condition on top of the Bloch description.
+## 13. Why Bloch’s theorem appears
 
-This makes the circular illustration a useful extension after the main concept has already been established.
+The underlying reason is the translation symmetry of the wave equation. If the material repeats after a distance $a$, translating a solution by $a$ gives another solution of the same periodic system.
 
----
-
-## 13. Why Bloch’s theorem appears at all
-
-The deeper reason is symmetry.
-
-The material satisfies
+The modes can be chosen so that this translation simply multiplies the field by a factor:
 
 $$
-\varepsilon(x+a)=\varepsilon(x).
+E_k(x+a)=e^{ika}E_k(x).
 $$
 
-So the equations governing the field are unchanged when we translate the system by one lattice period.
+For real $k$, that factor is a phase. Defining $u_k(x)=E_k(x)e^{-ikx}$ then gives a function that repeats after one lattice period.
 
-The electromagnetic modes must reflect that translational symmetry.
+This is why the Bloch form follows naturally from a periodic medium. It describes individual modes; a general field may contain a superposition of several modes with different phase advances.
 
-Bloch’s theorem tells us exactly how:
+The same relation defines the [Bloch-periodic boundaries used in Meep](https://meep.readthedocs.io/en/latest/Introduction/#boundary-conditions-and-symmetries), connecting this picture directly to electromagnetic simulations.
+
+## 14. The picture to remember
+
+Keep these two relations together:
+
+$$
+\boxed{u_k(x+a)=u_k(x)}
+$$
+
+and
 
 $$
 \boxed{E_k(x+a)=e^{ika}E_k(x)}.
 $$
 
-The field is not required to be identical after one unit cell.
+The first describes the periodic factor. The second describes how the complete field changes between equivalent positions in neighbouring cells.
 
-It is required to reproduce itself **up to a phase factor**.
+For a real-$k$ Bloch mode, the unit-cell field profile repeats with a constant phase advance $ka$ per cell. That is the connection between the repeating structure and the wave travelling through it.
 
-That is the central idea.
+## 15. Beyond one dimension
 
----
-
-## 14. The simplest picture to remember
-
-If you remember only one idea, let it be this:
-
-$$
-\boxed{
-\text{same unit cell}
-\quad+\quad
-\text{same local field structure}
-\quad+\quad
-\text{constant phase advance}
-}
-$$
-
-or mathematically,
-
-$$
-\boxed{
-u_k(x+a)=u_k(x)
-}
-$$
-
-together with
-
-$$
-\boxed{
-E_k(x+a)=e^{ika}E_k(x)
-}.
-$$
-
-A Bloch wave is therefore not simply “a periodic wave.”
-
-It is a wave whose **microscopic structure follows the periodicity of the crystal**, while its **complex phase progresses through the lattice**.
-
----
-
-## 15. Where this simple picture stops
-
-This post deliberately uses a one-dimensional picture to build intuition.
-
-Real photonic crystals may be two- or three-dimensional, and the Bloch form becomes
+In a two- or three-dimensional photonic crystal, the field is a vector and the Bloch form becomes
 
 $$
 \mathbf{E}_{\mathbf{k}}(\mathbf{r})
-=
-\mathbf{u}_{\mathbf{k}}(\mathbf{r})
+=\mathbf{u}_{\mathbf{k}}(\mathbf{r})
 e^{i\mathbf{k}\cdot\mathbf{r}},
 $$
 
-with
+where the periodic part satisfies
 
 $$
 \mathbf{u}_{\mathbf{k}}(\mathbf{r}+\mathbf{R})
-=
-\mathbf{u}_{\mathbf{k}}(\mathbf{r}),
+=\mathbf{u}_{\mathbf{k}}(\mathbf{r})
 $$
 
-where $\mathbf{R}$ is any lattice vector.
-
-The idea, however, remains exactly the same:
+for any lattice vector $\mathbf{R}$. Translation by that vector gives
 
 $$
-\boxed{
-\text{periodic local structure}
-\times
-\text{phase progression}
-}.
+\mathbf{E}_{\mathbf{k}}(\mathbf{r}+\mathbf{R})
+=e^{i\mathbf{k}\cdot\mathbf{R}}
+\mathbf{E}_{\mathbf{k}}(\mathbf{r}).
 $$
 
-That simple idea is the starting point for understanding photonic-crystal band structures, reciprocal lattices, Brillouin zones, guided resonances, and many other concepts in photonics.
-
----
-
-## Visual staging plan
-
-For the final published version, the figures can be placed in this order:
-
-1. **Travelling wave** — establish the reference case.
-2. **Periodic material / repeated unit cell** — show where the theorem comes from physically.
-3. **Single pearl with a local field pattern** — introduce the visual analogy.
-4. **Repeated pearls on a straight string** — represent periodic unit cells.
-5. **Pearl string shaped like a wave** — build intuition for local repetition + global phase progression. Clearly mark this as an analogy.
-6. **Repeated rectangular unit cells with local field patterns** — transition from analogy to the real mathematical picture.
-7. **Same point in neighbouring cells + phasor arrows** — main Bloch theorem figure:
-   $$
-   E(x+a)=e^{ika}E(x).
-   $$
-8. **Three-panel decomposition**
-   $$
-   u_k(x)\times e^{ikx}=E_k(x).
-   $$
-9. **Circular bead string** — optional extension explaining accumulated phase and periodic boundary conditions.
-
----
-
-## Core message of the post
-
-> A periodic material does not force the electromagnetic field to repeat exactly from one unit cell to the next.
->
-> Instead, Bloch’s theorem says that the **local field structure repeats**, while the **complete field acquires a constant phase from cell to cell**:
->
-> $$
-> \boxed{E_k(x+a)=e^{ika}E_k(x)}.
-> $$
-
-That is the first-principles picture of a Bloch wave.
+The geometry is richer, but the relationship is familiar: a periodic local pattern together with a phase set by the displacement through the lattice. This is the starting point for exploring photonic band structures, reciprocal lattices, Brillouin zones, and guided resonances.
