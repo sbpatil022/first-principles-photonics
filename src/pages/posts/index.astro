@@ -5,6 +5,7 @@ import PostFeed from '../../components/PostFeed.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE_DESCRIPTION } from '../../consts';
 import { getUiText } from '../../ui';
+import { withBase } from '../../utils/paths';
 
 const tr = getUiText();
 
@@ -22,6 +23,15 @@ const posts = (await getCollection('posts'))
       </div>
     </div>
 
-    <PostFeed posts={posts} basePath="/posts" initialVisible={8} />
+    {
+      posts.length > 0 ? (
+        <PostFeed posts={posts} basePath="/posts" initialVisible={8} />
+      ) : (
+        <p>
+          The first articles and research notes are in preparation. See{' '}
+          <a href={withBase('/#articles')}>what’s coming on the homepage</a>.
+        </p>
+      )
+    }
   </main>
 </BaseLayout>

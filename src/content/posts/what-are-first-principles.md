@@ -3,6 +3,7 @@ title: "First Principles: The Art of Understanding"
 description: "What first principles are, where the idea comes from, and how to use them to understand photonics from the fundamental physics."
 pubDate: '2026-11-29'
 category: 'Foundations'
+heroImage: '../../assets/first-principles/optical-dispersion.webp'
 homeFeatured: false
 draft: false
 ---

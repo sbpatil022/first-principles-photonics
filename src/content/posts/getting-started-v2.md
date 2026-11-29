@@ -1,4 +1,5 @@
 ---
+draft: true
 title: 'Set Up Astro Tone in Ten Minutes'
 description: 'Clone, edit one config file, write one real post, deploy. The shortest path through the starter.'
 pubDate: '2026-04-15'

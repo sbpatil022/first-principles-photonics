@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 205 168" fill="none">
+  <defs>
+    <linearGradient id="fpp-phase" gradientUnits="userSpaceOnUse" x1="0" y1="164" x2="173" y2="0">
+      <stop stop-color="#0751ff" />
+      <stop offset="1" stop-color="#8d36fa" />
+    </linearGradient>
+  </defs>
+  <g fill="url(#fpp-phase)">
+    <path d="M0 164V59L67 0H173V25H78L27 71V164Z" />
+    <path d="M40 164V75L85 37H173V63H96L67 90V164Z" />
+    <path d="M81 164V106L109 77H173V103H120L108 117V164Z" />
+  </g>
+  <path fill="#ff7a2c" d="M179 0H201V25H179Z" />
+</svg>

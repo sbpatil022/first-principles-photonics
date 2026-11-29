@@ -27,8 +27,8 @@
 :root {
   /* Font Families */
   --font-sans:
-    'Pretendard Variable', Pretendard, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue',
-    Arial, sans-serif;
+    'Pretendard Variable', Pretendard, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
   --font-mono: 'Tone Mono', Menlo, Consolas, ui-monospace, monospace;
 
   /* Type Scale */
@@ -163,7 +163,13 @@
      ------------------------------------------------------------ */
   --max-width-content: 784px;
   --max-width-wide: 880px;
-  --nav-height: 52px;
+  --nav-height: 104px;
+}
+
+@media (max-width: 480px) {
+  :root {
+    --nav-height: 128px;
+  }
 }
 
 /* Dark Mode — media query OR data-theme attribute (JS toggle) */
