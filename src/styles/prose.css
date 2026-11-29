@@ -216,6 +216,10 @@
 
 .prose img {
   display: block;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 35rem);
+  max-height: 22.5rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--prose-rule);
   background:

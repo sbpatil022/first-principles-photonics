@@ -1,5 +1,5 @@
 ---
-title: "Bloch Waves from First Principles: Periodicity, Phase, and Bloch’s Theorem"
+title: "Bloch Waves from First Principles"
 description: "A visual, first-principles introduction to Bloch waves: how a periodic material leads to a repeating local field pattern with a phase that advances from one unit cell to the next."
 pubDate: '2026-11-29'
 category: 'Photonic Crystals'
