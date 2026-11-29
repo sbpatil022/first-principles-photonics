@@ -26,6 +26,16 @@
   margin-block-start: var(--space-6);
 }
 
+.prose .katex {
+  font-size: 1.08em;
+}
+
+.prose .katex-display {
+  max-width: 100%;
+  overflow: auto hidden;
+  padding-block: var(--space-2);
+}
+
 .prose p,
 .prose li {
   line-height: 1.76;

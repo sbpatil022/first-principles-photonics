@@ -8,6 +8,8 @@ import { defineConfig } from 'astro/config';
 import process from 'node:process';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import rehypeSlug from 'rehype-slug';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
 import config from './astro-theme-config.ts';
 import { toneExpressiveCodeOptions } from './src/config/expressive-code.ts';
 
@@ -15,8 +17,7 @@ import { toneExpressiveCodeOptions } from './src/config/expressive-code.ts';
 const sitemapExcludedPaths = new Set(['/search/']);
 const configuredSite = process.env.ASTRO_SITE_URL || config.site.url;
 const configuredBaseValue = process.env.ASTRO_SITE_BASE ?? config.site.base;
-const configuredBase =
-  configuredBaseValue === '/' ? '' : configuredBaseValue.replace(/\/$/, '');
+const configuredBase = configuredBaseValue === '/' ? '' : configuredBaseValue.replace(/\/$/, '');
 
 /** @param {string} pathname */
 function withoutConfiguredBase(pathname) {
@@ -48,7 +49,9 @@ export default defineConfig({
     // Astro 7 defaults to the Sätteri Markdown processor. The theme relies on
     // rehype plugins, so opt back into the unified pipeline.
     processor: unified({
+      remarkPlugins: [remarkMath],
       rehypePlugins: [
+        rehypeKatex,
         rehypeSlug,
         [
           rehypeAutolinkHeadings,
